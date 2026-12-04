@@ -1,7 +1,79 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CompetencyController;
+use App\Http\Controllers\ContractController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\ReceiptController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::view('/', 'welcome')->name('home');
+
+Route::get('/recibo/{receipt}', [ReceiptController::class, 'publicShow'])
+    ->middleware('signed')
+    ->name('receipts.public');
+
+Route::middleware('guest')->group(function (): void {
+    Route::get('/registro', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/registro', [RegisteredUserController::class, 'store'])->middleware('throttle:register');
+
+    Route::get('/entrar', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/entrar', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login');
+
+    Route::get('/esqueci-senha', [PasswordResetLinkController::class, 'create'])->name('password.request');
+    Route::post('/esqueci-senha', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:password-reset')
+        ->name('password.email');
+
+    Route::get('/redefinir-senha/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/redefinir-senha', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:password-reset')
+        ->name('password.update');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::post('/sair', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    Route::get('/primeiros-passos', [OnboardingController::class, 'create'])->name('onboarding');
+    Route::post('/primeiros-passos', [OnboardingController::class, 'store'])->name('onboarding.store');
+
+    Route::get('/painel', DashboardController::class)->name('dashboard');
+
+    Route::get('/imoveis', [PropertyController::class, 'index'])->name('properties.index');
+    Route::get('/imoveis/novo', [PropertyController::class, 'create'])->name('properties.create');
+    Route::post('/imoveis', [PropertyController::class, 'store'])->name('properties.store');
+    Route::get('/imoveis/{property}/editar', [PropertyController::class, 'edit'])->name('properties.edit');
+    Route::put('/imoveis/{property}', [PropertyController::class, 'update'])->name('properties.update');
+
+    Route::get('/imoveis/{property}/contratos/novo', [ContractController::class, 'create'])->name('contracts.create');
+    Route::post('/imoveis/{property}/contratos', [ContractController::class, 'store'])->name('contracts.store');
+    Route::get('/contratos/{contract}', [ContractController::class, 'show'])->name('contracts.show');
+    Route::get('/contratos/{contract}/editar', [ContractController::class, 'edit'])->name('contracts.edit');
+    Route::put('/contratos/{contract}', [ContractController::class, 'update'])->name('contracts.update');
+    Route::post('/contratos/{contract}/encerrar', [ContractController::class, 'end'])->name('contracts.end');
+
+    Route::post('/competencias/{competency}/receber', [CompetencyController::class, 'receive'])->name('competencies.receive');
+    Route::post('/competencias/{competency}/desfazer-recebimento', [CompetencyController::class, 'undoReceive'])->name('competencies.undo-receive');
+    Route::post('/competencias/{competency}/ajustar-valor', [CompetencyController::class, 'updateAmount'])->name('competencies.update-amount');
+
+    Route::post('/competencias/{competency}/recibo', [ReceiptController::class, 'store'])->name('receipts.store');
+    Route::get('/recibos', [ReceiptController::class, 'index'])->name('receipts.index');
+    Route::get('/recibos/{receipt}', [ReceiptController::class, 'show'])->name('receipts.show');
+    Route::get('/recibos/{receipt}/pdf', [ReceiptController::class, 'pdf'])->name('receipts.pdf');
+    Route::post('/recibos/{receipt}/cancelar', [ReceiptController::class, 'cancel'])->name('receipts.cancel');
+
+    Route::get('/exportar/competencias.csv', [ExportController::class, 'csv'])->name('export.csv');
+    Route::get('/exportar/backup.json', [ExportController::class, 'backup'])->name('export.backup');
+
+    Route::get('/conta', [AccountController::class, 'show'])->name('account.show');
+    Route::put('/conta/perfil', [AccountController::class, 'updateProfile'])->name('account.profile');
+    Route::put('/conta/senha', [AccountController::class, 'updatePassword'])->name('account.password');
+    Route::delete('/conta', [AccountController::class, 'destroy'])->name('account.destroy');
 });
