@@ -1,58 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Zelo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicativo web para locador pessoa física (1 a 10 imóveis) controlar aluguéis, marcar recebimento e emitir recibo em PDF.
 
-## About Laravel
+## O que faz
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Cadastro de imóveis e contratos.
+- Quadro do mês com competências por contrato (aguardando, atrasado, recebido).
+- Marcação de recebimento com data e forma (Pix, dinheiro, transferência, outro).
+- Emissão de recibo com número sequencial por locador (`ZL-000001`), valor por extenso e PDF A4.
+- Link público assinado (30 dias) para visualização do recibo.
+- Cancelamento de recibo com motivo (recibo permanece listado).
+- Exportação CSV das competências do ano e backup JSON.
+- Conta com alteração de senha e exclusão.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## O que não faz
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Não gera boleto nem cobrança bancária.
+- Não recebe Pix nem confirma pagamento automaticamente.
+- Não calcula multa, juros, IPCA ou IGPM.
+- Não faz contrato de locação nem garantia locatícia.
+- Não calcula imposto de renda nem carnê-leão.
+- Não é sistema de imobiliária nem integração bancária.
+- Não registra recebimento parcial nesta versão.
 
-## Learning Laravel
+## Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3+ / Laravel 13
+- SQLite
+- Blade + Alpine.js + Tailwind CSS 4 (Vite)
+- barryvdh/laravel-dompdf
+- PHPUnit, Playwright + axe, Pint, Larastan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Requisitos
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3+ com extensões comuns do Laravel (sqlite, mbstring, xml, curl, gd)
+- Composer
+- Node.js 20+
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Como rodar
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Acesse `http://localhost:8000`.
 
-## Contributing
+### Demo (seeder)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- E-mail: `demo@zelo.example`
+- Senha: `senha-demo-1234`
 
-## Code of Conduct
+O seeder cria um locador fictício com 3 imóveis e histórico pago até o mês retrasado.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Testes e qualidade
 
-## Security Vulnerabilities
+```bash
+php artisan test
+./vendor/bin/pint --test
+./vendor/bin/phpstan analyse --memory-limit=512M
+npx playwright test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O Playwright sobe o servidor na porta `18030` com banco isolado (`database/e2e.sqlite`) e `ZELO_RATE_LIMIT=1000`.
 
-## License
+## Configuração
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `ZELO_RATE_LIMIT` (padrão `5`): tentativas por minuto para login, registro e recuperação de senha. A suíte Playwright usa `1000` apenas no servidor de teste.
+
+## Documentos
+
+- [Especificação](docs/ESPECIFICACAO.md)
+- [Design](design/design-system.md)
+- [Revisão](docs/revisao.md)
+- [Legal](LEGAL.md)
+- [Changelog](CHANGELOG.md)
