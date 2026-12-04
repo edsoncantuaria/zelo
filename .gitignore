@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# E2E / Playwright
+/database/e2e.sqlite
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
