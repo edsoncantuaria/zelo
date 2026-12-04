@@ -72,7 +72,7 @@ class ReceiptController extends Controller
             'landlord_cpf' => $user->cpf,
             'landlord_city' => $user->city,
             'tenant_name' => $contract->tenant_name,
-            'tenant_cpf' => $contract->tenant_cpf,
+            'tenant_document' => $contract->tenant_document,
             'property_nickname' => $property->nickname,
             'property_address' => $property->address,
             'property_city_state' => $property->city.'/'.$property->state,

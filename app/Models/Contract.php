@@ -15,7 +15,7 @@ class Contract extends Model
      * @property int $id
      * @property int $property_id
      * @property string $tenant_name
-     * @property string|null $tenant_cpf
+     * @property string|null $tenant_document
      * @property int $monthly_rent_cents
      * @property int $due_day
      * @property CarbonImmutable $starts_on
@@ -33,7 +33,7 @@ class Contract extends Model
     protected $fillable = [
         'property_id',
         'tenant_name',
-        'tenant_cpf',
+        'tenant_document',
         'monthly_rent_cents',
         'due_day',
         'starts_on',

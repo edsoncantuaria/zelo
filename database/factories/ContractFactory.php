@@ -19,7 +19,7 @@ class ContractFactory extends Factory
         return [
             'property_id' => Property::factory(),
             'tenant_name' => fake()->name(),
-            'tenant_cpf' => null,
+            'tenant_document' => null,
             'monthly_rent_cents' => fake()->randomElement([120000, 150000, 180000, 250000]),
             'due_day' => fake()->numberBetween(1, 28),
             'starts_on' => now()->startOfYear()->toDateString(),

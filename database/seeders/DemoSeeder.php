@@ -79,7 +79,7 @@ class DemoSeeder extends Seeder
             $contract = Contract::query()->updateOrCreate(
                 ['property_id' => $property->id, 'tenant_name' => $data['tenant_name']],
                 [
-                    'tenant_cpf' => null,
+                    'tenant_document' => null,
                     'monthly_rent_cents' => $data['rent'],
                     'due_day' => $data['due_day'],
                     'starts_on' => $data['starts_on'],
@@ -118,7 +118,7 @@ class DemoSeeder extends Seeder
                     'landlord_cpf' => $user->cpf,
                     'landlord_city' => $user->city,
                     'tenant_name' => $contract->tenant_name,
-                    'tenant_cpf' => $contract->tenant_cpf,
+                    'tenant_document' => $contract->tenant_document,
                     'property_nickname' => $property->nickname,
                     'property_address' => $property->address,
                     'property_city_state' => $property->city.'/'.$property->state,

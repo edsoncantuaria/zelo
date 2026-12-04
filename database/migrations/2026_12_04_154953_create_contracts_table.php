@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('property_id')->constrained()->cascadeOnDelete();
             $table->string('tenant_name', 120);
-            $table->string('tenant_cpf', 14)->nullable();
+            $table->string('tenant_document', 18)->nullable();
             $table->unsignedInteger('monthly_rent_cents');
             $table->unsignedTinyInteger('due_day');
             $table->date('starts_on');

@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Rules\Cpf;
+use App\Rules\CpfOrCnpj;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ContractRequest extends FormRequest
@@ -19,7 +19,7 @@ class ContractRequest extends FormRequest
     {
         return [
             'tenant_name' => ['required', 'string', 'max:120'],
-            'tenant_cpf' => ['nullable', 'string', 'max:14', new Cpf],
+            'tenant_document' => ['nullable', 'string', 'max:18', new CpfOrCnpj],
             'monthly_rent_brl' => ['required', 'string'],
             'monthly_rent_cents' => ['required', 'integer', 'min:1'],
             'due_day' => ['required', 'integer', 'min:1', 'max:28'],

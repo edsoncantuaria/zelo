@@ -52,7 +52,7 @@
                 </td>
                 <td>
                     <div class="label">Inquilino</div>
-                    <div class="value">{{ $receipt->tenant_name }}@if($receipt->tenant_cpf)<br><span class="muted small">CPF {{ $receipt->tenant_cpf }}</span>@endif</div>
+                    <div class="value">{{ $receipt->tenant_name }}@if($receipt->tenant_document)<br><span class="muted small">{{ strlen(preg_replace('/\D/', '', $receipt->tenant_document)) === 14 ? 'CNPJ' : 'CPF' }} {{ $receipt->tenant_document }}</span>@endif</div>
                 </td>
             </tr>
             <tr>

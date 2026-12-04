@@ -166,6 +166,41 @@ window.zeloMasks = {
     }
 };
 
+Alpine.data('documentField', (urlTemplate) => ({
+    value: '',
+    status: '',
+    loading: false,
+    digits() { return this.value.replace(/\D/g, ''); },
+    isCnpj() { return this.digits().length === 14; },
+    mask() {
+        const d = this.digits().slice(0, 14);
+        if (d.length <= 11) {
+            this.value = window.zeloMasks.cpf(d);
+        } else {
+            this.value = d.replace(/^(\d{2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2}).*/, (_, a, b, c, e, f) =>
+                a + (b ? '.' + b : '') + (c ? '.' + c : '') + (e ? '/' + e : '') + (f ? '-' + f : ''));
+        }
+        this.status = '';
+    },
+    async lookup() {
+        this.loading = true;
+        this.status = '';
+        try {
+            const res = await fetch(urlTemplate.replace('__CNPJ__', this.digits()), { headers: { Accept: 'application/json' } });
+            const data = await res.json();
+            if (!res.ok) { this.status = data.message || 'Não foi possível consultar o CNPJ.'; return; }
+            const name = document.getElementById('tenant_name');
+            if (name && !name.value.trim()) { name.value = data.nome_fantasia || data.razao_social; }
+            const place = [data.municipio, data.uf].filter(Boolean).join('/');
+            this.status = `${data.razao_social} — situação ${data.situacao.toLowerCase()}${place ? ' — ' + place : ''}`;
+        } catch {
+            this.status = 'Sem conexão. Preencha os dados manualmente.';
+        } finally {
+            this.loading = false;
+        }
+    },
+}));
+
 Alpine.start();
 
 if ('serviceWorker' in navigator) {

@@ -2,11 +2,11 @@
 
 ## Números reais (executados nesta máquina)
 
-- PHPUnit: **37 testes**, **128 asserções**, passando (`php artisan test`).
+- PHPUnit: **51 testes**, **150 asserções**, passando (`php artisan test`).
 - Pint: passando (`./vendor/bin/pint --test`).
 - Larastan: **0 erros**, nível 5 (`./vendor/bin/phpstan analyse --memory-limit=512M`).
-- Playwright: **7 testes** passando (`npx playwright test`), incluindo verificações de axe (regras sérias/críticas) e viewports 1440/768/360 em claro/escuro.
-- Rotas: **39 rotas** (`php artisan route:list --except-vendor`).
+- Playwright: **8 testes** passando (`npx playwright test`), incluindo verificações de axe (regras sérias/críticas) e viewports 1440/768/360 em claro/escuro.
+- Rotas: **40 rotas** (`php artisan route:list --except-vendor`).
 
 ## O que foi validado
 

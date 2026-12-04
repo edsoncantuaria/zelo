@@ -28,7 +28,7 @@ class ReceiptFactory extends Factory
             'landlord_cpf' => null,
             'landlord_city' => fake()->city(),
             'tenant_name' => fake()->name(),
-            'tenant_cpf' => null,
+            'tenant_document' => null,
             'property_nickname' => 'Casa 1',
             'property_address' => fake()->streetAddress(),
             'property_city_state' => fake()->city().'/SP',

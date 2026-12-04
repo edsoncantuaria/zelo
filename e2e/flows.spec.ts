@@ -91,3 +91,33 @@ test('fluxo completo de recuperação de senha lendo o link do log', async ({ pa
   await page.getByRole('button', { name: 'Entrar' }).click();
   await page.waitForURL(/\/(primeiros-passos|painel)/);
 });
+
+test('contrato com inquilino PJ: busca de CNPJ preenche o nome e mostra a situação', async ({ page }) => {
+  await loginAsDemo(page);
+  await page.route('**/consulta/cnpj/*', (route) =>
+    route.fulfill({
+      json: {
+        cnpj: '11.222.333/0001-81',
+        razao_social: 'PADARIA DO CEDRO LTDA',
+        nome_fantasia: 'Padaria do Cedro',
+        situacao: 'ATIVA',
+        municipio: 'NITEROI',
+        uf: 'RJ',
+        logradouro: 'RUA DAS FLORES',
+      },
+    }),
+  );
+
+  await page.goto('/imoveis');
+  await page.getByRole('link', { name: /Novo contrato|Contrato/i }).first().click();
+  await page.getByLabel('Nome do inquilino').fill('');
+  const doc = page.getByLabel('CPF ou CNPJ do inquilino (opcional)');
+  await doc.fill('11222333000181');
+  await expect(doc).toHaveValue('11.222.333/0001-81');
+  await page.getByRole('button', { name: 'Buscar CNPJ' }).click();
+
+  await expect(page.getByLabel('Nome do inquilino')).toHaveValue('Padaria do Cedro');
+  await expect(page.locator('#tenant_document_status')).toContainText('PADARIA DO CEDRO LTDA — situação ativa — NITEROI/RJ');
+  await doc.fill('111.444.777-35');
+  await expect(page.getByRole('button', { name: 'Buscar CNPJ' })).toBeHidden();
+});

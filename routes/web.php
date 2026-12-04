@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CnpjController;
 use App\Http\Controllers\CompetencyController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\DashboardController;
@@ -43,6 +44,8 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/primeiros-passos', [OnboardingController::class, 'create'])->name('onboarding');
     Route::post('/primeiros-passos', [OnboardingController::class, 'store'])->name('onboarding.store');
+
+    Route::get('/consulta/cnpj/{cnpj}', [CnpjController::class, 'show'])->middleware('throttle:cnpj')->name('cnpj.show');
 
     Route::get('/painel', DashboardController::class)->name('dashboard');
 

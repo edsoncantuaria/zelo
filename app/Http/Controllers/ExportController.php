@@ -80,7 +80,7 @@ class ExportController extends Controller
                 }
                 $contracts[] = [
                     'inquilino' => $contract->tenant_name,
-                    'cpf_inquilino' => $contract->tenant_cpf,
+                    'documento_inquilino' => $contract->tenant_document,
                     'valor_mensal_centavos' => $contract->monthly_rent_cents,
                     'dia_vencimento' => $contract->due_day,
                     'inicio' => CarbonImmutable::parse($contract->starts_on)->toDateString(),

@@ -21,7 +21,7 @@ class Receipt extends Model
      * @property string|null $landlord_cpf
      * @property string|null $landlord_city
      * @property string $tenant_name
-     * @property string|null $tenant_cpf
+     * @property string|null $tenant_document
      * @property string $property_nickname
      * @property string $property_address
      * @property string $property_city_state
@@ -55,7 +55,7 @@ class Receipt extends Model
         'landlord_cpf',
         'landlord_city',
         'tenant_name',
-        'tenant_cpf',
+        'tenant_document',
         'property_nickname',
         'property_address',
         'property_city_state',

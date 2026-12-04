@@ -29,8 +29,8 @@
         <div>
             <p class="receipt-field-label">Inquilino</p>
             <p class="receipt-field-value">{{ $receipt->tenant_name }}</p>
-            @if ($receipt->tenant_cpf)
-                <p class="receipt-field-value" style="color:#4C5A54; font-size:0.9rem;">CPF {{ $receipt->tenant_cpf }}</p>
+            @if ($receipt->tenant_document)
+                <p class="receipt-field-value" style="color:#4C5A54; font-size:0.9rem;">{{ strlen(preg_replace('/\D/', '', $receipt->tenant_document)) === 14 ? 'CNPJ' : 'CPF' }} {{ $receipt->tenant_document }}</p>
             @endif
         </div>
         <div>

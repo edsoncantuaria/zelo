@@ -433,3 +433,7 @@ dialog.modal-native::backdrop { background: rgba(18, 32, 27, 0.35); }
   .receipt-paper { border: none; padding: 0; max-width: none; }
   .topbar { position: static; border: none; }
 }
+
+.input-group { display: flex; gap: 8px; align-items: stretch; }
+.input-group .input { flex: 1; min-width: 0; }
+.input-group .btn { white-space: nowrap; }

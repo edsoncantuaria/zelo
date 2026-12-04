@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('landlord_cpf', 14)->nullable();
             $table->string('landlord_city', 120)->nullable();
             $table->string('tenant_name', 120);
-            $table->string('tenant_cpf', 14)->nullable();
+            $table->string('tenant_document', 18)->nullable();
             $table->string('property_nickname', 80);
             $table->string('property_address', 255);
             $table->string('property_city_state', 140);

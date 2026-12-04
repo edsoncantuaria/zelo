@@ -18,8 +18,8 @@
 
 ## Contagens reais
 
-- PHPUnit: 37 testes, 128 asserções.
-- Playwright: 7 testes.
+- PHPUnit: 51 testes, 150 asserções.
+- Playwright: 8 testes.
 - Larastan: 0 erros (nível 5).
 - Rotas: 39.
 - Capturas: 9 arquivos em `docs/screenshots/`.

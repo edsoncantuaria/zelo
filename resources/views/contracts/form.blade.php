@@ -21,10 +21,14 @@
                     @error('tenant_name') <span class="field-error">{{ $message }}</span> @enderror
                 </div>
                 <div class="field-row">
-                    <div class="field">
-                        <label class="field-label" for="tenant_cpf">CPF do inquilino (opcional)</label>
-                        <input class="input" id="tenant_cpf" name="tenant_cpf" type="text" value="{{ old('tenant_cpf', $contract?->tenant_cpf) }}" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" oninput="this.value = window.zeloMasks.cpf(this.value)">
-                        @error('tenant_cpf') <span class="field-error">{{ $message }}</span> @enderror
+                    <div class="field" x-data="documentField('{{ route('cnpj.show', ['cnpj' => '__CNPJ__'], false) }}')" x-init="value = $refs.doc.value">
+                        <label class="field-label" for="tenant_document">CPF ou CNPJ do inquilino (opcional)</label>
+                        <div class="input-group">
+                            <input class="input" id="tenant_document" name="tenant_document" type="text" x-ref="doc" x-model="value" @input="mask()" value="{{ old('tenant_document', $contract?->tenant_document) }}" maxlength="18" inputmode="numeric" placeholder="CPF ou CNPJ" aria-describedby="tenant_document_status">
+                            <button type="button" class="btn btn-secondary" x-show="isCnpj()" x-cloak @click="lookup()" :disabled="loading" x-text="loading ? 'Buscando...' : 'Buscar CNPJ'"></button>
+                        </div>
+                        <span class="field-hint" id="tenant_document_status" role="status" aria-live="polite" x-text="status"></span>
+                        @error('tenant_document') <span class="field-error">{{ $message }}</span> @enderror
                     </div>
                     <div class="field">
                         <label class="field-label" for="monthly_rent_brl">Valor mensal</label>

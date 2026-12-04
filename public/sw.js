@@ -1,4 +1,4 @@
-const CACHE = 'zelo-v1';
+const CACHE = 'zelo-v2';
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
   '/',
@@ -31,6 +31,9 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Só ativos estáticos entram no cache; respostas dinâmicas (consultas, dados do usuário) sempre vão à rede.
+  if (!/^\/(build|icons|fonts)\//.test(url.pathname) && !/\.(png|svg|webp|ico|woff2?)$/.test(url.pathname)) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
