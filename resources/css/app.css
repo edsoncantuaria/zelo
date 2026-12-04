@@ -206,6 +206,10 @@ textarea.input { min-height: 100px; resize: vertical; }
   min-width: 0;
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
+.key-tag { border-left-width: 4px; }
+.key-tag--recebido { border-left-color: var(--ok); }
+.key-tag--atrasado { border-left-color: var(--danger); }
+.key-tag--aguardando { border-left-color: var(--warn); }
 .key-tag:hover { transform: translateY(-2px); box-shadow: var(--shadow-tag); }
 @media (prefers-reduced-motion: reduce) { .key-tag:hover { transform: none; } }
 .key-tag::before {
@@ -276,7 +280,7 @@ textarea.input { min-height: 100px; resize: vertical; }
 .month-picker { display: inline-flex; align-items: center; gap: 8px; }
 .month-picker-label {
   font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600;
-  letter-spacing: -0.02em; min-width: 220px; text-align: center; text-transform: capitalize;
+  letter-spacing: -0.02em; min-width: 220px; text-align: center;
 }
 @media (max-width: 520px) { .month-picker-label { min-width: 0; font-size: 1.2rem; } }
 

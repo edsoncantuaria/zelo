@@ -68,7 +68,7 @@
                         $stampClass = $status === 'recebido' ? 'stamp-paid' : ($status === 'atrasado' ? 'stamp-late' : 'stamp-pending');
                         $statusLabel = $status === 'recebido' ? 'Recebido' : ($status === 'atrasado' ? 'Atrasado' : 'Aguardando');
                     @endphp
-                    <article class="key-tag" aria-label="{{ $property->nickname }}, {{ $statusLabel }}">
+                    <article class="key-tag key-tag--{{ $status }}" aria-label="{{ $property->nickname }}, {{ $statusLabel }}">
                         <div class="key-tag-top">
                             <div style="min-width:0;">
                                 <p class="key-tag-name">{{ $property->nickname }}</p>
