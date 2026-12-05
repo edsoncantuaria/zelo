@@ -4,7 +4,13 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "format": "prettier --write \"resources/js/**/*.js\" \"resources/css/**/*.css\" \"e2e/**/*.ts\" \"*.md\" \"docs/**/*.md\"",
+        "format:check": "prettier --check \"resources/js/**/*.js\" \"resources/css/**/*.css\" \"e2e/**/*.ts\" \"*.md\" \"docs/**/*.md\"",
+        "lint": "eslint resources/js e2e",
+        "screenshots": "node scripts/screenshots.mjs",
+        "test": "npm run test:e2e",
+        "test:e2e": "playwright test"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
@@ -15,6 +21,7 @@
         "alpinejs": "^3.17.6",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
+        "prettier": "^3.10.2",
         "tailwindcss": "^4.0.0",
         "vite": "^8.0.0"
     },
