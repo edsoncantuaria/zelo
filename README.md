@@ -1,83 +1,63 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
 # Zelo
 
-Aplicativo web para locador pessoa física (1 a 10 imóveis) controlar aluguéis, marcar recebimento e emitir recibo em PDF.
+**Rental tracking for individual landlords in Brazil. Mark payments received and issue PDF receipts.**
 
-## O que faz
+For landlords with 1–10 properties who want a clear monthly view and a ready receipt — no spreadsheet.
 
-- Cadastro de imóveis e contratos.
-- Quadro do mês com competências por contrato (aguardando, atrasado, recebido).
-- Marcação de recebimento com data e forma (Pix, dinheiro, transferência, outro).
-- Emissão de recibo com número sequencial por locador (`ZL-000001`), valor por extenso e PDF A4.
-- Link público assinado (30 dias) para visualização do recibo.
-- Cancelamento de recibo com motivo (recibo permanece listado).
-- Exportação CSV das competências do ano e backup JSON.
-- Conta com alteração de senha e exclusão.
+[Quickstart](#quickstart) · [What it is](#what-it-is) · [Tests](#how-to-test) · [License](#license)
 
-## O que não faz
+**[English](README.md) · [Português (Brasil)](README.pt-BR.md)**
 
-- Não gera boleto nem cobrança bancária.
-- Não recebe Pix nem confirma pagamento automaticamente.
-- Não calcula multa, juros, IPCA ou IGPM.
-- Não faz contrato de locação nem garantia locatícia.
-- Não calcula imposto de renda nem carnê-leão.
-- Não é sistema de imobiliária nem integração bancária.
-- Não registra recebimento parcial nesta versão.
+![CI](https://github.com/edsoncantuaria/zelo/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-1F6B4A)
+![PHP](https://img.shields.io/badge/PHP-8.3%2B-4F5B93)
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20)
 
-## Stack
+</div>
 
-- PHP 8.3+ / Laravel 13
-- SQLite
-- Blade + Alpine.js + Tailwind CSS 4 (Vite)
-- barryvdh/laravel-dompdf
-- PHPUnit, Playwright + axe, Pint, Larastan
+> [!IMPORTANT]
+> Zelo is a local-first demo for tracking rent receipts. It does not process payments, issue bank slips, confirm Pix, or replace accounting/legal/tax advice. Do not use real personal data in the public demo.
 
-## Requisitos
+<p align="center">
+  <img src="docs/assets/preview.gif" alt="Zelo flow: landing, login, monthly board, marking a payment as received, and receipts" width="760">
+</p>
 
-- PHP 8.3+ com extensões comuns do Laravel (sqlite, mbstring, xml, curl, gd)
-- Composer
-- Node.js 20+
+## What it is
 
-## Como rodar
+Zelo is a Laravel web app for Brazilian individual landlords (1–10 properties). It tracks properties and contracts, shows a monthly board (pending/late/paid), and issues numbered PDF receipts with the amount in words. The UI is in Brazilian Portuguese (pt-BR).
+
+It does **not** handle bank collection, Pix confirmation, fines/interest/index adjustments, lease contracts, or tax calculations.
+
+## What it validates
+
+Input/business rules (CPF/CNPJ, due day 1–28, rent amount > 0, contract dates, duplicate receipt, signed receipt URL, owner authorization) are covered by automated tests — see the full table in [README.pt-BR.md](README.pt-BR.md#o-que-valida).
+
+## Quickstart
 
 ```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-touch database/database.sqlite
-php artisan migrate --seed
-npm install
-npm run build
+composer run setup
+php artisan db:seed
 php artisan serve
 ```
 
-Acesse `http://localhost:8000`.
+Expected output (server): `INFO  Server running on [http://127.0.0.1:8000].`
 
-### Demo (seeder)
+Open `http://127.0.0.1:8000`.
 
-- E-mail: `demo@zelo.example`
-- Senha: `senha-demo-1234`
+Local demo (created by the seeder): `demo@zelo.example` / `senha-demo-1234`.
 
-O seeder cria um locador fictício com 3 imóveis e histórico pago até o mês retrasado.
-
-## Testes e qualidade
+## How to test
 
 ```bash
-php artisan test
-./vendor/bin/pint --test
-./vendor/bin/phpstan analyse --memory-limit=512M
-npx playwright test
+composer check
 ```
 
-O Playwright sobe o servidor na porta `18030` com banco isolado (`database/e2e.sqlite`) e `ZELO_RATE_LIMIT=1000`.
+Runs Pint, PHPStan/Larastan (level 5) and the PHPUnit suite — the same command used in CI.
 
-## Configuração
+## License
 
-- `ZELO_RATE_LIMIT` (padrão `5`): tentativas por minuto para login, registro e recuperação de senha. A suíte Playwright usa `1000` apenas no servidor de teste.
-
-## Documentos
-
-- [Especificação](docs/ESPECIFICACAO.md)
-- [Design](design/design-system.md)
-- [Revisão](docs/revisao.md)
-- [Legal](LEGAL.md)
-- [Changelog](CHANGELOG.md)
+[MIT](LICENSE) © Edson Cantuaria. Full documentation (pt-BR): [README.pt-BR.md](README.pt-BR.md).
