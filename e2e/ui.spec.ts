@@ -1,31 +1,103 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { assertNoHorizontalOverflow, loginAsDemo, runAxe, setTheme, viewports } from './helpers';
+import { assertInteractiveContrast, assertNoHorizontalOverflow, loginAsDemo, runAxe, setTheme, viewports } from './helpers';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const shots = path.resolve(__dirname, '../docs/screenshots');
 
-test('landing responsiva sem overflow e sem violações axe sérias', async ({ page }) => {
+test('landing responsiva, acessível e com metadados', async ({ page }) => {
   for (const theme of ['light', 'dark'] as const) {
     for (const vp of viewports) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await setTheme(page, theme);
       await page.goto('/');
       await expect(page.getByRole('heading', { name: 'Cada aluguel no seu lugar.' })).toBeVisible();
+      await page.waitForTimeout(900); // let entrance animations settle before contrast/axe checks
       await assertNoHorizontalOverflow(page);
       await runAxe(page, `landing ${theme} ${vp.name}`);
+      await assertInteractiveContrast(page, `landing ${theme} ${vp.name}`);
     }
   }
+
   await page.setViewportSize({ width: 1440, height: 900 });
   await setTheme(page, 'light');
   await page.goto('/');
+
+  // SEO/meta
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveAttribute('content', /.+/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.png/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /http:\/\/127\.0\.0\.1:18030\/?$/);
+
+  // Links and CTAs resolve
+  const hrefs = await page.evaluate(() => {
+    return Array.from(document.querySelectorAll('a[href]'))
+      .map((a) => (a as HTMLAnchorElement).href)
+      .filter((href) => href.startsWith('http://127.0.0.1:18030'));
+  });
+  const unique = [...new Set(hrefs)];
+  for (const href of unique) {
+    const res = await page.request.get(href);
+    expect(res.status(), `link quebrado: ${href}`).toBeLessThan(400);
+  }
+
   await page.screenshot({ path: path.join(shots, 'landing-light.png'), fullPage: true });
   await setTheme(page, 'dark');
   await page.goto('/');
   await page.screenshot({ path: path.join(shots, 'landing-dark.png'), fullPage: true });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.screenshot({ path: path.join(shots, 'landing-mobile.png'), fullPage: true });
+});
+
+test('landing: assinatura anima sem reduced-motion e não anima com reduced-motion', async ({ browser }) => {
+  // reduced motion: nothing animates
+  const reducedContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await reducedContext.addInitScript(() => { try { localStorage.setItem('zelo-theme', 'light'); } catch {} });
+  const reducedPage = await reducedContext.newPage();
+  await reducedPage.goto('/');
+  await reducedPage.waitForLoadState('networkidle');
+  const wall = reducedPage.locator('[data-swing-wall]');
+  await expect(wall).toBeVisible();
+  // With reduced motion, JS does not add swing-in and marks as swing-done (no animation)
+  const reducedState = await reducedPage.evaluate(() => {
+    const wall = document.querySelector('[data-swing-wall]');
+    const tags = Array.from(document.querySelectorAll('[data-swing-wall] .wall-tag'));
+    return {
+      swung: wall?.getAttribute('data-swung'),
+      anySwingIn: tags.some((t) => t.classList.contains('swing-in')),
+      allSwingDone: tags.length > 0 && tags.every((t) => t.classList.contains('swing-done')),
+      animations: tags.map((t) => getComputedStyle(t).animationName),
+    };
+  });
+  expect(reducedState.swung).not.toBe('true');
+  expect(reducedState.anySwingIn).toBe(false);
+  expect(reducedState.allSwingDone).toBe(true);
+  // counters should be the final number immediately
+  const counterValue = await reducedPage.locator('[data-counter]').first().textContent();
+  expect(counterValue?.trim()).toBe('60');
+  await reducedContext.close();
+
+  // no reduced motion: signature animates
+  const motionContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'no-preference' });
+  await motionContext.addInitScript(() => { try { localStorage.setItem('zelo-theme', 'light'); } catch {} });
+  const motionPage = await motionContext.newPage();
+  await motionPage.goto('/');
+  await motionPage.waitForLoadState('networkidle');
+  await motionPage.waitForTimeout(800);
+  const motionState = await motionPage.evaluate(() => {
+    const wall = document.querySelector('[data-swing-wall]');
+    const tags = Array.from(document.querySelectorAll('[data-swing-wall] .wall-tag'));
+    return {
+      swung: wall?.getAttribute('data-swung'),
+      anySwingIn: tags.some((t) => t.classList.contains('swing-in')),
+    };
+  });
+  expect(motionState.swung).toBe('true');
+  expect(motionState.anySwingIn).toBe(true);
+  await motionContext.close();
 });
 
 test('auth pages responsivas', async ({ page }) => {

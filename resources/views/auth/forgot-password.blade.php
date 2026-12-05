@@ -14,8 +14,8 @@
                 @csrf
                 <div class="field">
                     <label class="field-label" for="email">E-mail</label>
-                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                    @error('email') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                    @error('email') <span class="field-error" id="email-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Enviar link</button>
             </form>

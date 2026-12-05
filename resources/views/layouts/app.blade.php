@@ -12,6 +12,7 @@
     <meta property="og:image" content="{{ url('/og.png') }}">
     <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -107,6 +108,7 @@
         @yield('content')
     </main>
 
+    @unless(request()->routeIs('home'))
     <footer class="public-footer no-print">
         <div class="container-page public-footer-inner">
             <p>Zelo — controle de aluguéis para locadores pessoa física.</p>
@@ -115,6 +117,7 @@
             </div>
         </div>
     </footer>
+    @endunless
 
     <div x-data="confirmDialog()"
          @zelo-confirm.window="openDialog($event.detail)"

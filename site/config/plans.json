@@ -1,0 +1,21 @@
+{
+  "note": "Planos exibidos na landing. Ajuste os valores e o formato quando houver definição comercial. Não invente preço na página pública.",
+  "plans": [
+    {
+      "id": "pilot",
+      "name": "Piloto",
+      "price": "Sob consulta",
+      "description": "Para quem quer organizar os aluguéis com acompanhamento direto do Edson.",
+      "cta_label": "Falar sobre o piloto",
+      "cta_url": "https://edsondev.com.br"
+    },
+    {
+      "id": "source",
+      "name": "Código-fonte",
+      "price": "Sob consulta",
+      "description": "Para quem quer rodar por conta própria ou adaptar o Zelo ao seu fluxo.",
+      "cta_label": "Conversar com o Edson",
+      "cta_url": "https://edsondev.com.br"
+    }
+  ]
+}

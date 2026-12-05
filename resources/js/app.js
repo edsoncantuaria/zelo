@@ -201,7 +201,87 @@ Alpine.data('documentField', (urlTemplate) => ({
     },
 }));
 
+// Landing: scroll reveal + counters (respect reduced motion)
+function initLandingMotion() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const reveals = document.querySelectorAll('.reveal');
+    if (reveals.length > 0) {
+        if (reduce) {
+            reveals.forEach((el) => el.classList.add('is-visible'));
+        } else if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach((el) => obs.observe(el));
+        } else {
+            reveals.forEach((el) => el.classList.add('is-visible'));
+        }
+    }
+
+    const counters = document.querySelectorAll('[data-counter]');
+    if (counters.length > 0) {
+        const animateCounter = (el) => {
+            const target = parseInt(el.dataset.counter || '0', 10);
+            if (reduce) { el.textContent = String(target); return; }
+            const duration = 900;
+            const start = performance.now();
+            const step = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = String(Math.round(eased * target));
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        };
+
+        if (reduce || !('IntersectionObserver' in window)) {
+            counters.forEach(animateCounter);
+        } else {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            counters.forEach((el) => obs.observe(el));
+        }
+    }
+
+    // Signature: swing-in the hero key tags once when visible
+    const wall = document.querySelector('[data-swing-wall]');
+    if (wall) {
+        const tags = wall.querySelectorAll('.wall-tag');
+        if (reduce) {
+            tags.forEach((t) => t.classList.add('swing-done'));
+        } else if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        tags.forEach((t) => t.classList.add('swing-in'));
+                        wall.dataset.swung = 'true';
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            obs.observe(wall);
+        } else {
+            tags.forEach((t) => t.classList.add('swing-in'));
+            wall.dataset.swung = 'true';
+        }
+    }
+}
+
 Alpine.start();
+
+window.addEventListener('DOMContentLoaded', initLandingMotion);
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

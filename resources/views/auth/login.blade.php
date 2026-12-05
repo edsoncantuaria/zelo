@@ -14,13 +14,13 @@
                 @csrf
                 <div class="field">
                     <label class="field-label" for="email">E-mail</label>
-                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                    @error('email') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                    @error('email') <span class="field-error" id="email-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <div class="field">
                     <label class="field-label" for="password">Senha</label>
-                    <input class="input" id="password" name="password" type="password" required autocomplete="current-password">
-                    @error('password') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" id="password" name="password" type="password" required autocomplete="current-password" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+                    @error('password') <span class="field-error" id="password-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <div class="field" style="display:flex; align-items:center; gap:10px;">
                     <input id="remember" name="remember" type="checkbox" value="1" @checked(old('remember')) style="width:18px; height:18px;">

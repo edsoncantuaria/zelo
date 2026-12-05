@@ -28,19 +28,19 @@
                 <div class="panel-body">
                     <div class="field">
                         <label class="field-label" for="name">Nome</label>
-                        <input class="input" id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required maxlength="120">
-                        @error('name') <span class="field-error">{{ $message }}</span> @enderror
+                        <input class="input" id="name" name="name" type="text" value="{{ old('name', $user->name) }}" required maxlength="120" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
+                        @error('name') <span class="field-error" id="name-error" role="alert">{{ $message }}</span> @enderror
                     </div>
                     <div class="field-row">
                         <div class="field">
                             <label class="field-label" for="cpf">CPF (opcional)</label>
-                            <input class="input" id="cpf" name="cpf" type="text" value="{{ old('cpf', $user->cpf) }}" maxlength="14" inputmode="numeric" oninput="this.value = window.zeloMasks.cpf(this.value)">
-                            @error('cpf') <span class="field-error">{{ $message }}</span> @enderror
+                            <input class="input" id="cpf" name="cpf" type="text" value="{{ old('cpf', $user->cpf) }}" maxlength="14" inputmode="numeric" oninput="this.value = window.zeloMasks.cpf(this.value)" @error('cpf') aria-invalid="true" aria-describedby="cpf-error" @enderror>
+                            @error('cpf') <span class="field-error" id="cpf-error" role="alert">{{ $message }}</span> @enderror
                         </div>
                         <div class="field">
                             <label class="field-label" for="city">Cidade</label>
-                            <input class="input" id="city" name="city" type="text" value="{{ old('city', $user->city) }}" maxlength="120">
-                            @error('city') <span class="field-error">{{ $message }}</span> @enderror
+                            <input class="input" id="city" name="city" type="text" value="{{ old('city', $user->city) }}" maxlength="120" @error('city') aria-invalid="true" aria-describedby="city-error" @enderror>
+                            @error('city') <span class="field-error" id="city-error" role="alert">{{ $message }}</span> @enderror
                         </div>
                     </div>
                     <button type="submit" class="btn btn-primary">Salvar dados</button>
@@ -59,14 +59,14 @@
                 <div class="panel-body">
                     <div class="field">
                         <label class="field-label" for="current_password">Senha atual</label>
-                        <input class="input" id="current_password" name="current_password" type="password" required autocomplete="current-password">
-                        @error('current_password') <span class="field-error">{{ $message }}</span> @enderror
+                        <input class="input" id="current_password" name="current_password" type="password" required autocomplete="current-password" @error('current_password') aria-invalid="true" aria-describedby="current_password-error" @enderror>
+                        @error('current_password') <span class="field-error" id="current_password-error" role="alert">{{ $message }}</span> @enderror
                     </div>
                     <div class="field-row">
                         <div class="field">
                             <label class="field-label" for="password">Nova senha</label>
-                            <input class="input" id="password" name="password" type="password" required autocomplete="new-password">
-                            @error('password') <span class="field-error">{{ $message }}</span> @enderror
+                            <input class="input" id="password" name="password" type="password" required autocomplete="new-password" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+                            @error('password') <span class="field-error" id="password-error" role="alert">{{ $message }}</span> @enderror
                         </div>
                         <div class="field">
                             <label class="field-label" for="password_confirmation">Confirme a nova senha</label>

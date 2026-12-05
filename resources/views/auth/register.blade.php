@@ -14,19 +14,19 @@
                 @csrf
                 <div class="field">
                     <label class="field-label" for="name">Seu nome</label>
-                    <input class="input" id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name" autofocus maxlength="120">
-                    @error('name') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" id="name" name="name" type="text" value="{{ old('name') }}" required autocomplete="name" autofocus maxlength="120" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
+                    @error('name') <span class="field-error" id="name-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <div class="field">
                     <label class="field-label" for="email">E-mail</label>
-                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email">
-                    @error('email') <span class="field-error">{{ $message }}</span> @enderror
+                    <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+                    @error('email') <span class="field-error" id="email-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <div class="field">
                     <label class="field-label" for="password">Senha</label>
-                    <input class="input" id="password" name="password" type="password" required autocomplete="new-password">
+                    <input class="input" id="password" name="password" type="password" required autocomplete="new-password" @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
                     <span class="field-hint">Mínimo de 10 caracteres.</span>
-                    @error('password') <span class="field-error">{{ $message }}</span> @enderror
+                    @error('password') <span class="field-error" id="password-error" role="alert">{{ $message }}</span> @enderror
                 </div>
                 <div class="field">
                     <label class="field-label" for="password_confirmation">Confirme a senha</label>
