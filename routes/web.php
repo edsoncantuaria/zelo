@@ -13,7 +13,10 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\ReceiptController;
+use App\Http\Controllers\HealthController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/health', HealthController::class)->name('health');
 
 Route::view('/', 'welcome')->name('home');
 

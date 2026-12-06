@@ -32,6 +32,22 @@ Zelo is a Laravel web app for Brazilian individual landlords (1–10 properties)
 
 It does **not** handle bank collection, Pix confirmation, fines/interest/index adjustments, lease contracts, or tax calculations.
 
+## Run as a demo (Docker)
+
+Production image, port 3000, SQLite in a volume at `/data`:
+
+```sh
+docker build -t edsondev-demo-zelo .
+docker run -d --name edsondev-demo-zelo -p 3000:3000 \
+  -e APP_URL=https://zelo.edsondev.com.br -e TRUSTED_PROXIES='*' \
+  -e ZELO_SEED_DEMO=true -e DEMO_RESET_HOURS=6 -m 192m -v zelo_data:/data edsondev-demo-zelo
+```
+
+On the first boot the entrypoint generates a random `APP_KEY` persisted in the volume (`/data/app_key.txt`, never
+committed), runs the migrations and, with `ZELO_SEED_DEMO=true`, the existing `DemoSeeder` (login `demo@zelo.example` /
+`senha-demo-1234`). Every `DEMO_RESET_HOURS` hours (default 6; `0` disables it) the database is recreated with
+`migrate:fresh --seed` without stopping the container. Health check: `GET /health` (also used by the Docker `HEALTHCHECK`).
+
 ## What it validates
 
 Input/business rules (CPF/CNPJ, due day 1–28, rent amount > 0, contract dates, duplicate receipt, signed receipt URL, owner authorization) are covered by automated tests — see the full table in [README.pt-BR.md](README.pt-BR.md#o-que-valida).
